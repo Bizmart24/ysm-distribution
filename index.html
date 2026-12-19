@@ -557,6 +557,15 @@ label.bad input,label.bad select{border-color:#e0475b;box-shadow:0 0 0 4px rgba(
 .btn.ghost2{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
 @media(max-width:600px){.step{grid-template-columns:minmax(0,1fr)}.steps li{flex-direction:column;gap:4px;font-size:12.5px;text-align:center}.fnav .btn{flex:1}}
 .fam .sw2{height:190px;display:grid;place-items:center}.fam .sw2 .bt{height:172px;width:auto;position:relative;z-index:1;transition:transform .4s cubic-bezier(.2,.8,.2,1)}.fam:hover .sw2 .bt{transform:translateY(-6px) rotate(-4deg)}@media(max-width:600px){.fam .sw2{height:150px}.fam .sw2 .bt{height:132px}}
+
+.vspots{position:absolute;inset:0;pointer-events:none;z-index:2}.vspots.off{display:none}
+.vsp{position:absolute;left:0;top:0;width:0;height:0;transition:opacity .25s}
+.vsp i{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(0,209,174,.25),0 0 12px rgba(0,209,174,.8)}
+.vsp b{position:absolute;left:22px;top:-13px;white-space:nowrap;padding:5px 10px;border-radius:999px;background:rgba(4,11,34,.82);border:1px solid rgba(0,209,174,.35);color:#fff;font:600 12px/1.2 Inter,sans-serif;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.vsp b::before{content:"";position:absolute;right:100%;top:50%;width:16px;height:1px;background:rgba(0,209,174,.7)}
+.vsp.l b{left:auto;right:22px}.vsp.l b::before{right:auto;left:100%}
+.vbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.btn.ghost3{background:transparent;border:1.5px solid rgba(255,255,255,.22);color:#fff}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -1227,16 +1236,17 @@ const VCAT={
     cols:[['Strawberry Watermelon',0xff4d6d,0x2bb673,0xd93a4a,'fruit'],['Blue Razz Ice',0x2a62ff,0x7fd3ff,0x3d7bff,'ice'],['Mango Peach',0xffb347,0xff6f61,0xf2a33a,'fruit'],['Classic Tobacco',0x9a6631,0x3b2412,0xa0662a,'tobacco'],['Vanilla Custard',0xf7d58c,0xc98a3c,0xf3d28c,'dessert'],['Cola Lime',0x3a1f14,0x5fbf3f,0x5a2d16,'drinks'],['Fresh Mint',0x00c9a7,0x0b6e5c,0x7fe0c8,'ice']]}
 };
 const vcfg={};Object.keys(VCAT).forEach(k=>vcfg[k]={type:VCAT[k].types[0].id,ci:0,open:false});
-let vcur='dispo',vapi=null;
+let vcur='dispo',vapi=null,vSpotsOn=innerWidth>=700;
 const swBg=c=>c[2]!=null?`linear-gradient(160deg,${hex(c[1])},${hex(c[2])})`:hex(c[1]);
 const vdraw=()=>{const k=vcur,c=VCAT[k],st=vcfg[k],t=c.types.find(x=>x.id===st.type),col=c.cols[st.ci];
   $('#vcfg').innerHTML=`<div class="row" role="group" aria-label="Type"><span class="lab">Type<em>${t.n}</em></span>${c.types.map(x=>`<button type="button" class="ty" data-t="${x.id}" aria-pressed="${x.id===st.type}">${x.n}</button>`).join('')}</div><p class="vdesc">${t.d}</p>`+
   `<div class="row" role="group" aria-label="Colour"><span class="lab">Colour<em>${col[0]}</em></span>${c.cols.map((x,i)=>`<button type="button" class="sw${x[2]!=null?' grad':''}" data-ci="${i}" aria-label="${x[0]}" title="${x[0]}" aria-pressed="${i===st.ci}" style="background:${swBg(x)}"></button>`).join('')}</div>`+
-  ((k==='pod'||k==='kit')?`<button class="btn" type="button" id="vOpen" aria-pressed="${st.open}">${st.open?'Assemble':'Exploded view'}</button>`:'')+
+  `<div class="vbtns">`+((k==='pod'||k==='kit')?`<button class="btn" type="button" id="vOpen" aria-pressed="${st.open}">${st.open?'Assemble':'Exploded view'}</button>`:'')+`<button class="btn ghost3" type="button" id="vSpots" aria-pressed="${vSpotsOn}">${vSpotsOn?'Hide details':'Show details'}</button></div>`+
   `<a class="all" href="#contact">Ask for ${c.types.length>1?'these':'this'} in the trade price list<svg width="16" height="16"><use href="#arr"/></svg></a>`};
 $('#vcfg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const st=vcfg[vcur];
   if(b.dataset.t){st.type=b.dataset.t;st.open=false}else if(b.dataset.ci){st.ci=+b.dataset.ci}
   else if(b.id==='vOpen'){st.open=!st.open;vdraw();vapi&&vapi.open(st.open);return}
+  else if(b.id==='vSpots'){vSpotsOn=!vSpotsOn;window.__vspot&&window.__vspot(vSpotsOn);vdraw();return}
   vdraw();vapi&&vapi.show(vcur,vcfg[vcur],VCAT[vcur].cols[vcfg[vcur].ci])});
 const vInd=()=>{const b=$('#vape-range .seg button[aria-selected=true]'),i=$('#vape-range .seg .ind');if(!b||!i)return;i.style.width=b.offsetWidth+'px';i.style.transform=`translateX(${b.offsetLeft}px)`};
 addEventListener('resize',vInd);document.fonts&&document.fonts.ready.then(vInd);
@@ -1935,9 +1945,25 @@ VV.update=t=>{vidle++;if(!vdrag){vry+=vvy;vvy*=.94;if(vidle>90&&!reduce)vry+=.00
   vrx+=(.1-vrx)*(vdrag?0:.02);vpop+=(1-vpop)*.12;const ks=vks*(.6+.4*vpop);
   vhold.rotation.set(vrx,vry,0);vhold.scale.setScalar(ks);vhold.position.y=reduce?0:Math.sin(t*1.1)*.04;
   vrefl.rotation.set(-vrx,vry,0);vrefl.scale.set(ks,-ks,ks);vrefl.position.y=2*FLOOR-vhold.position.y;
-  vm&&vm.userData.tick&&vm.userData.tick(t);vrm&&vrm.userData.tick&&vrm.userData.tick(t)};
+  vm&&vm.userData.tick&&vm.userData.tick(t);vrm&&vrm.userData.tick&&vrm.userData.tick(t);updSpots()};
+
+const VSPOTS={
+ dispo:{flat:[[0,.92,0,'Mouthpiece'],[0,-.3,.12,'Battery display'],[.2,-.36,0,'Airflow inlets'],[0,-.64,0,'USB-C charging']],pen:[[0,.94,0,'Mouthpiece'],[0,-.25,.14,'Battery display'],[0,-.6,.14,'LED ring'],[.14,-.5,0,'Airflow']]},
+ pod:{refill:[[0,.85,0,'Mouthpiece'],[0,.47,.11,'2 ml refillable pod'],[.23,.5,0,'Side fill port'],[0,.29,.06,'Magnetic contacts'],[0,-.68,0,'USB-C charging']],prefilled:[[0,.85,0,'Mouthpiece'],[0,.47,.09,'Prefilled 2 ml pod'],[0,.29,.06,'Magnetic contacts'],[0,-.68,0,'USB-C charging']]},
+ kit:{single:[[0,.92,0,'Drip tip'],[0,.47,.17,'2 ml glass tank'],[0,.2,.2,'510 connection'],[0,-.02,.17,'Colour screen'],[.29,-.05,0,'Fire button'],[0,-.78,.06,'USB-C charging']],dual:[[0,.92,0,'Drip tip'],[0,.47,.17,'2 ml glass tank'],[0,.2,.2,'510 connection'],[0,-.02,.17,'Colour screen'],[.38,-.05,0,'Fire button'],[0,-.78,.06,'USB-C charging']]},
+ ato:{tank:[[0,.58,0,'Drip tip'],[0,.05,.24,'Bubble glass'],[0,-.34,.23,'Airflow control'],[0,-.48,0,'510 pin']],coils:[[0,.12,.12,'Mesh coil'],[0,.44,0,'Chimney fit'],[0,-.33,.12,'Gold-plated contact']]},
+ batt:{cells:[[-.12,.33,.08,'Positive terminal'],[.12,0,.15,'Protective wrap']],charger:[[0,-.37,.19,'Voltage display'],[.15,.1,.09,'Smart charging bay']]},
+ liq:{nic:[[0,.47,0,'Child-resistant cap'],[0,-.02,.16,'Flavour label'],[0,-.22,.16,'TPD health warning']],salt:[[0,.47,0,'Child-resistant cap'],[0,-.02,.16,'Nic salt label'],[0,-.22,.16,'TPD health warning']],short:[[0,.66,0,'Long nozzle'],[0,.44,0,'Child-resistant cap'],[0,-.1,.23,'50 ml in a 60 ml bottle']]}};
+let vspots=[],vshow=innerWidth>=700;
+const vlay=document.createElement('div');vlay.className='vspots';document.getElementById('vvStage').appendChild(vlay);
+const setSpots=(k,t)=>{vlay.innerHTML='';vspots=(VSPOTS[k]&&VSPOTS[k][t]||[]).map(([x,y,z,n])=>{const e=document.createElement('span');e.className='vsp';e.innerHTML='<i></i><b>'+n+'</b>';vlay.appendChild(e);return {p:new T.Vector3(x,y,z),e}})};
+window.__vspot=v=>{vshow=v;vlay.classList.toggle('off',!v)};vlay.classList.toggle('off',!vshow);
+const spv=new T.Vector3(),cw=new T.Vector3();
+const updSpots=()=>{if(!vshow||!vspots.length)return;vhold.updateMatrixWorld();vhold.getWorldPosition(cw);const dc=cw.distanceTo(VV.cam.position);
+  vspots.forEach(o=>{spv.copy(o.p).applyMatrix4(vm?vm.matrixWorld:vhold.matrixWorld);const back=spv.distanceTo(VV.cam.position)>dc+.02;spv.project(VV.cam);
+   const x=(spv.x*.5+.5)*VV.w,y=(-spv.y*.5+.5)*VV.h,left=x>VV.w*.5;o.e.classList.toggle('l',!left);o.e.style.transform=`translate(${x}px,${y}px)`;o.e.style.opacity=back?0:1})};
 window.__ysmv&&window.__ysmv.hook({
-  show:(k,st,col)=>{if(vm){vhold.remove(vm);dispose(vm)}if(vrm){vrefl.remove(vrm);dispose(vrm)}vm=vb[k](st.type,col);vhold.add(vm);vrm=ghost(vb[k](st.type,col));vrefl.add(vrm);vks=vscale[k];vry=-.5-.7;vvy=.7*.06;vrx=.1;vidle=0;vpop=.4;if(st.open){vm.userData.setOpen&&vm.userData.setOpen(true);vrm.userData.setOpen&&vrm.userData.setOpen(true)}},
+  show:(k,st,col)=>{if(vm){vhold.remove(vm);dispose(vm)}if(vrm){vrefl.remove(vrm);dispose(vrm)}setSpots(k,st.type);vm=vb[k](st.type,col);vhold.add(vm);vrm=ghost(vb[k](st.type,col));vrefl.add(vrm);vks=vscale[k];vry=-.5-.7;vvy=.7*.06;vrx=.1;vidle=0;vpop=.4;if(st.open){vm.userData.setOpen&&vm.userData.setOpen(true);vrm.userData.setOpen&&vrm.userData.setOpen(true)}},
   open:v=>{vm&&vm.userData.setOpen&&vm.userData.setOpen(v);vrm&&vrm.userData.setOpen&&vrm.userData.setOpen(v)}
 });
 
