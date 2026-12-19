@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bizmart24.github.io/ysm-distribution/sitemap.xml
