@@ -473,6 +473,41 @@ footer{background:var(--deep);color:#9fb0dc;font-size:14.5px}
 .topbar{-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .tb-i{padding:0 26px;font-size:13px}.tb-i svg{width:22px;height:22px}
 @media(max-width:600px){.tb-i{padding:0 18px;font-size:12.5px;gap:8px}.tb-i>span{display:none}.topbar .trk{animation-duration:34s}}
+
+
+.ahero{padding-top:clamp(64px,7vw,96px)}.ahero .stage{height:clamp(360px,52vh,520px)}.ahero h2.h1{font-size:clamp(32px,3.6vw,46px)}
+.flav{background:var(--tint)}
+.fams{margin-top:40px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.fam{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:6px;padding:16px 16px 18px;border-radius:22px;background:var(--card);border:1px solid var(--line);transition:transform .3s,box-shadow .3s,border-color .3s}
+.fam:hover,.fam:focus-visible{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--mint)}
+.fam .sw2{display:block;height:110px;border-radius:16px;margin-bottom:10px;position:relative;overflow:hidden}
+.fam .sw2::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 30% 20%,rgba(255,255,255,.45),transparent 60%)}
+.fam b{font:800 17px Archivo,sans-serif;font-stretch:112%;color:var(--ink)}
+.fam>span:not(.sw2){font-size:13.5px;color:var(--muted);line-height:1.45}
+.fam em{margin-top:auto;padding-top:8px;font-style:normal;font-weight:600;font-size:13.5px;color:var(--ink);display:flex;align-items:center;gap:6px}
+.fam em svg{width:15px;height:15px;color:var(--mint)}
+.fgrid2{margin-top:16px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+.nicbox,.finbox{padding:26px;border-radius:24px;background:var(--navy);color:#fff}
+.nicbox p,.finbox p{color:#b8c5ea;margin:6px 0 18px;font-size:15px}
+.nics{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.nic{padding:14px 10px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);text-align:center}
+.nic b{display:block;font:800 24px Archivo,sans-serif;font-stretch:112%}.nic small{display:block;font:600 11px Inter,sans-serif;color:#8ea0d6}
+.nic span{display:block;margin-top:6px;font-size:11.5px;color:#b8c5ea;line-height:1.3}
+.fins{display:flex;flex-wrap:wrap;gap:8px}
+.fin{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);font-size:13px}
+.fin i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.bwrap{margin-top:36px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}.bgrid:empty{display:none}
+.bcard{padding:20px;border-radius:20px;border:1px solid var(--line);background:var(--card)}.bcard b{font:800 18px Archivo,sans-serif}.bcard ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:14px;color:var(--muted)}
+.bcard .dots{display:flex;gap:5px;margin-top:4px}.bcard .dots i{width:14px;height:14px;border-radius:50%}
+.sheet{border-radius:24px;background:var(--navy);color:#fff;padding:10px 26px 26px;overflow:hidden}
+.sh-h,.sh-r{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) minmax(0,1.2fr);gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.sh-h{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8ea0d6}
+.sh-r{font-size:14.5px}.sh-r b{display:flex;align-items:center;gap:10px;font-weight:600}.sh-r b svg{width:22px;height:22px;color:var(--mint);flex:none}
+.sh-r span{color:#b8c5ea}.sh-r .dots{display:flex;gap:4px;flex-wrap:wrap}.sh-r .dots i{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.sheet .btn{margin-top:20px}
+@media(max-width:1100px){.fams{grid-template-columns:repeat(3,minmax(0,1fr))}.fgrid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.fams{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fam .sw2{height:80px}.nics{grid-template-columns:repeat(3,minmax(0,1fr))}.sh-h{display:none}.sh-r{grid-template-columns:minmax(0,1fr) auto;row-gap:4px}.sh-r span{grid-column:1/-1;order:3;font-size:13px}.sheet{padding:6px 18px 20px}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -488,25 +523,25 @@ footer{background:var(--deep);color:#9fb0dc;font-size:14.5px}
 <symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </defs></svg>
 <div id="prog"></div>
-<div class="topbar" aria-label="Product lines"><div class="trk"><span class="tb-i"><svg><use href="#i-vape"/></svg><b>Disposables</b><span>TPD 2 ml, flat and pen styles</span></span><span class="tb-i"><svg><use href="#i-pod"/></svg><b>Pod systems</b><span>Refillable and prefilled</span></span><span class="tb-i"><svg><use href="#i-mod"/></svg><b>Kits and mods</b><span>Single and dual battery</span></span><span class="tb-i"><svg><use href="#i-coil"/></svg><b>Coils and tanks</b><span>Mesh coils, sub-ohm tanks</span></span><span class="tb-i"><svg><use href="#i-batt"/></svg><b>Batteries</b><span>18650 cells and smart chargers</span></span><span class="tb-i"><svg><use href="#i-liq"/></svg><b>E-liquids</b><span>10 ml nicotine, 50 ml shortfill</span></span><span class="tb-i"><svg><use href="#i-18"/></svg><b>Trade only</b><span>Adults 18+ and registered retailers</span></span><span class="tb-i"><svg><use href="#i-glass"/></svg><b>Tempered glass</b><span>Clear, full cover, privacy, matte</span></span><span class="tb-i"><svg><use href="#i-case"/></svg><b>Phone cases</b><span>Silicone, clear, magnetic, rugged</span></span><span class="tb-i"><svg><use href="#i-cable"/></svg><b>Charging cables</b><span>USB-C, USB-A, Lightning</span></span><span class="tb-i"><svg><use href="#i-charger"/></svg><b>Chargers</b><span>Wall and car, single to triple port</span></span><span class="tb-i"><svg><use href="#i-box"/></svg><b>Retail packaging</b><span>Hang-tab, window, drawer boxes</span></span><span class="tb-i"><svg><use href="#i-pin"/></svg><b>YSM Distribution</b><span>Wholesale from Sofia since 2022</span></span></div><div class="trk" aria-hidden="true"><span class="tb-i"><svg><use href="#i-vape"/></svg><b>Disposables</b><span>TPD 2 ml, flat and pen styles</span></span><span class="tb-i"><svg><use href="#i-pod"/></svg><b>Pod systems</b><span>Refillable and prefilled</span></span><span class="tb-i"><svg><use href="#i-mod"/></svg><b>Kits and mods</b><span>Single and dual battery</span></span><span class="tb-i"><svg><use href="#i-coil"/></svg><b>Coils and tanks</b><span>Mesh coils, sub-ohm tanks</span></span><span class="tb-i"><svg><use href="#i-batt"/></svg><b>Batteries</b><span>18650 cells and smart chargers</span></span><span class="tb-i"><svg><use href="#i-liq"/></svg><b>E-liquids</b><span>10 ml nicotine, 50 ml shortfill</span></span><span class="tb-i"><svg><use href="#i-18"/></svg><b>Trade only</b><span>Adults 18+ and registered retailers</span></span><span class="tb-i"><svg><use href="#i-glass"/></svg><b>Tempered glass</b><span>Clear, full cover, privacy, matte</span></span><span class="tb-i"><svg><use href="#i-case"/></svg><b>Phone cases</b><span>Silicone, clear, magnetic, rugged</span></span><span class="tb-i"><svg><use href="#i-cable"/></svg><b>Charging cables</b><span>USB-C, USB-A, Lightning</span></span><span class="tb-i"><svg><use href="#i-charger"/></svg><b>Chargers</b><span>Wall and car, single to triple port</span></span><span class="tb-i"><svg><use href="#i-box"/></svg><b>Retail packaging</b><span>Hang-tab, window, drawer boxes</span></span><span class="tb-i"><svg><use href="#i-pin"/></svg><b>YSM Distribution</b><span>Wholesale from Sofia since 2022</span></span></div></div>
+<div class="topbar" aria-label="Product lines"><div class="trk"><span class="tb-i"><svg><use href="#i-vape"/></svg><b>Disposables</b><span>TPD 2 ml, flat and pen styles</span></span><span class="tb-i"><svg><use href="#i-pod"/></svg><b>Pod systems</b><span>Refillable and prefilled</span></span><span class="tb-i"><svg><use href="#i-mod"/></svg><b>Kits and mods</b><span>Single and dual battery</span></span><span class="tb-i"><svg><use href="#i-coil"/></svg><b>Coils and tanks</b><span>Mesh coils, sub-ohm tanks</span></span><span class="tb-i"><svg><use href="#i-batt"/></svg><b>Batteries</b><span>18650 cells and smart chargers</span></span><span class="tb-i"><svg><use href="#i-liq"/></svg><b>E-liquids</b><span>10 ml nicotine, 50 ml shortfill</span></span><span class="tb-i"><svg><use href="#i-18"/></svg><b>Trade only</b><span>Adults 18+ and registered retailers</span></span><span class="tb-i"><svg><use href="#i-case"/></svg><b>Phone accessories</b><span>Glass, cases, cables, chargers</span></span><span class="tb-i"><svg><use href="#i-pin"/></svg><b>YSM Distribution</b><span>Wholesale from Sofia since 2022</span></span></div><div class="trk" aria-hidden="true"><span class="tb-i"><svg><use href="#i-vape"/></svg><b>Disposables</b><span>TPD 2 ml, flat and pen styles</span></span><span class="tb-i"><svg><use href="#i-pod"/></svg><b>Pod systems</b><span>Refillable and prefilled</span></span><span class="tb-i"><svg><use href="#i-mod"/></svg><b>Kits and mods</b><span>Single and dual battery</span></span><span class="tb-i"><svg><use href="#i-coil"/></svg><b>Coils and tanks</b><span>Mesh coils, sub-ohm tanks</span></span><span class="tb-i"><svg><use href="#i-batt"/></svg><b>Batteries</b><span>18650 cells and smart chargers</span></span><span class="tb-i"><svg><use href="#i-liq"/></svg><b>E-liquids</b><span>10 ml nicotine, 50 ml shortfill</span></span><span class="tb-i"><svg><use href="#i-18"/></svg><b>Trade only</b><span>Adults 18+ and registered retailers</span></span><span class="tb-i"><svg><use href="#i-case"/></svg><b>Phone accessories</b><span>Glass, cases, cables, chargers</span></span><span class="tb-i"><svg><use href="#i-pin"/></svg><b>YSM Distribution</b><span>Wholesale from Sofia since 2022</span></span></div></div>
 
 <nav aria-label="Main" id="nav">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="YSM Distribution home"><svg class="mark"><use href="#ysm"/></svg><span class="word"><b>YSM</b><small>DISTRIBUTION</small></span></a>
     <ul>
       <li><a href="#vape">Vape</a></li>
+      <li><a href="#vape-range">Devices</a></li>
+      <li><a href="#flavours">Flavours</a></li>
       <li><a href="#tpd">Compliance</a></li>
-      <li><a href="#accessories">Accessories</a></li>
-      <li><a href="#inside">Details</a></li>
       <li><a href="#why">Why YSM</a></li>
-      <li><a href="#trust">Business</a></li>
+      <li><a href="#accessories">Accessories</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
     <a class="btn mint" href="#contact">Become a retailer</a>
     <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
   </div>
   <div class="mnav" id="mnav" hidden>
-    <a href="#vape-range"><svg><use href="#i-vape"/></svg>Vape devices</a><a href="#tpd"><svg><use href="#i-shield"/></svg>Compliance</a><a href="#accessories"><svg><use href="#i-case"/></svg>Accessories</a><a href="#range"><svg><use href="#i-glass"/></svg>Range</a><a href="#inside"><svg><use href="#i-cable"/></svg>Details</a><a href="#how"><svg><use href="#i-box"/></svg>How it works</a><a href="#why"><svg><use href="#i-shield"/></svg>Why YSM</a><a href="#trust"><svg><use href="#i-charger"/></svg>Business</a><a href="#suppliers"><svg><use href="#i-pin"/></svg>Suppliers</a><a href="#contact"><svg><use href="#i-pin"/></svg>Contact</a>
+    <a href="#vape-range"><svg><use href="#i-vape"/></svg>Vape devices</a><a href="#flavours"><svg><use href="#i-liq"/></svg>Flavours</a><a href="#brands"><svg><use href="#i-mod"/></svg>Brands</a><a href="#tpd"><svg><use href="#i-shield"/></svg>Compliance</a><a href="#accessories"><svg><use href="#i-case"/></svg>Accessories</a><a href="#range"><svg><use href="#i-glass"/></svg>Range</a><a href="#inside"><svg><use href="#i-cable"/></svg>Details</a><a href="#how"><svg><use href="#i-box"/></svg>How it works</a><a href="#why"><svg><use href="#i-shield"/></svg>Why YSM</a><a href="#trust"><svg><use href="#i-charger"/></svg>Business</a><a href="#suppliers"><svg><use href="#i-pin"/></svg>Suppliers</a><a href="#contact"><svg><use href="#i-pin"/></svg>Contact</a>
     <a class="btn mint" href="#contact">Request the price list</a>
   </div>
 </nav>
@@ -542,31 +577,7 @@ footer{background:var(--deep);color:#9fb0dc;font-size:14.5px}
   </div>
 </section>
 
-<section class="hero band ahero" id="accessories" aria-label="Phone accessories">
-  <span class="orb a"></span><span class="orb b"></span>
-  <div class="wrap">
-    <div>
-      <span class="pill in-h"><i></i>Also from YSM · Phone accessories since 2022</span>
-      <h2 class="h1 in-h" style="animation-delay:.08s">Phone accessories your customers come back for.</h2>
-      <p class="lead in-h" style="animation-delay:.16s">YSM Distribution supplies mobile retailers with tempered glass, cases, cables, chargers and packaging. One partner, five product lines, delivered shelf-ready.</p>
-      <div class="cta in-h" style="animation-delay:.24s">
-        <a class="btn mint" href="#contact">Request the price list<svg><use href="#arr"/></svg></a>
-        <a class="btn ghost" href="#range">Explore the range</a>
-      </div>
-    </div>
-    <div class="stage" id="heroStage">
-      <canvas id="heroCanvas" role="img" aria-label="3D turntable showing the five YSM product lines"></canvas>
-      <div class="fallback"><svg viewBox="0 0 100 90" style="color:#fff"><use href="#ysm"/></svg></div>
-      <span class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg>Drag to spin, tap a product</span>
-    </div>
-  </div>
-  <div class="wrap facts">
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><p><b>2022</b><span>Trading since</span></p></div>
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><p><b>Sofia</b><span>Bulgaria, EU</span></p></div>
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><p><b>5 lines</b><span>Glass to packaging</span></p></div>
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><p><b>EU VAT</b><span>Registered company</span></p></div>
-  </div>
-</section>
+
 
 
 <div class="age" id="age" role="dialog" aria-modal="true" aria-labelledby="ageT" hidden>
@@ -604,6 +615,33 @@ footer{background:var(--deep);color:#9fb0dc;font-size:14.5px}
     </div>
   </div>
 </section>
+<section class="band flav" id="flavours">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="kick">Flavours and strengths</span><h2>The flavours that sell, <br>in every strength.</h2></div>
+      <p class="lead">Five flavour families cover almost every request at the counter. Tap one to see the matching e-liquid in the showroom.</p>
+    </div>
+    <div class="fams"><button type="button" class="fam rv" data-ci="1"><span class="sw2" style="background:linear-gradient(150deg,#ff5f7e,#ffb36b)"></span><b>Fruit</b><span>Strawberry, watermelon, mango, mixed berries</span><em>See in 3D<svg><use href="#arr"/></svg></em></button><button type="button" class="fam rv" data-ci="3"><span class="sw2" style="background:linear-gradient(150deg,#7fd3ff,#2a62ff)"></span><b>Ice and menthol</b><span>Blue razz ice, mint, menthol, cool melon</span><em>See in 3D<svg><use href="#arr"/></svg></em></button><button type="button" class="fam rv" data-ci="4"><span class="sw2" style="background:linear-gradient(150deg,#c8925a,#6b4426)"></span><b>Tobacco</b><span>Classic, golden, smooth blends</span><em>See in 3D<svg><use href="#arr"/></svg></em></button><button type="button" class="fam rv" data-ci="2"><span class="sw2" style="background:linear-gradient(150deg,#ffe1a8,#f2a33a)"></span><b>Dessert</b><span>Vanilla custard, caramel, cookie</span><em>See in 3D<svg><use href="#arr"/></svg></em></button><button type="button" class="fam rv" data-ci="0"><span class="sw2" style="background:linear-gradient(150deg,#5cf0d2,#00a88c)"></span><b>Drinks</b><span>Cola, energy, lemonade, mojito</span><em>See in 3D<svg><use href="#arr"/></svg></em></button></div>
+    <div class="fgrid2">
+      <div class="nicbox rv"><h3>Nicotine strengths</h3><p>From nicotine-free shortfills to 20 mg/ml nic salts, the TPD maximum.</p><div class="nics"><div class="nic"><b>0<small>mg/ml</small></b><span>Shortfill 50 ml</span></div><div class="nic"><b>3<small>mg/ml</small></b><span>Freebase</span></div><div class="nic"><b>6<small>mg/ml</small></b><span>Freebase</span></div><div class="nic"><b>10<small>mg/ml</small></b><span>Freebase or salt</span></div><div class="nic"><b>12<small>mg/ml</small></b><span>Freebase</span></div><div class="nic"><b>20<small>mg/ml</small></b><span>Nic salt · TPD max</span></div></div></div>
+      <div class="finbox rv"><h3>Device finishes</h3><p>Gradients for disposables, solid colours for pods and kits.</p><div class="fins"><span class="fin"><i style="background:linear-gradient(160deg,#00d1ae,#2346a8)"></i>Aurora</span><span class="fin"><i style="background:linear-gradient(160deg,#ff7a59,#b4337a)"></i>Sunset</span><span class="fin"><i style="background:linear-gradient(160deg,#dff3ff,#6fb6ff)"></i>Ice</span><span class="fin"><i style="background:linear-gradient(160deg,#ffd23f,#3fcf6a)"></i>Citrus</span><span class="fin"><i style="background:#3a3f4a"></i>Graphite</span><span class="fin"><i style="background:#1f3375"></i>Navy</span><span class="fin"><i style="background:#d98ca0"></i>Rose</span><span class="fin"><i style="background:#3a3d44"></i>Gunmetal</span><span class="fin"><i style="background:#b3262f"></i>Red</span><span class="fin"><i style="background:#c9ccd3"></i>Silver</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band brands" id="brands">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="kick">Brands and models</span><h2>What you'll find <br>in the price list.</h2></div>
+      <p class="lead">Every line comes with its brand, model, capacity and colourways, updated with current stock each month.</p>
+    </div>
+    <div class="bwrap rv">
+      <div class="bgrid" id="bgrid"></div>
+      <div class="sheet"><div class="sh-h"><span>Format</span><span>Type</span><span>Colours</span></div><div id="sheet"></div><a class="btn mint" href="#contact">Request the brand list<svg><use href="#arr"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
 
 <section class="band tpd" id="tpd">
   <div class="wrap">
@@ -623,7 +661,100 @@ footer{background:var(--deep);color:#9fb0dc;font-size:14.5px}
     <p class="fine">Information on this page is for trade customers and does not replace local legal advice.</p>
   </div>
 </section>
+<section class="band tint" id="how">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="kick">How it works</span><h2>From first call to a full counter <br>in four steps.</h2></div>
+      <p class="lead">A simple routine built around the way vape shops and convenience stores actually buy.</p>
+    </div>
+    <div class="flow" id="flow">
+      <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></i><h3>Request the price list</h3><p>Tell us about your store and country, and we send the catalogue and trade prices.</p></div>
+      <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></i><h3>Pick your assortment</h3><p>Choose devices, flavours, nicotine strengths and colours that fit your customers.</p></div>
+      <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></i><h3>Receive compliant stock</h3><p>TPD packs with warnings and leaflets, ready for the counter, on a single invoice.</p></div>
+      <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 4v5h-5"/></svg></i><h3>Restock on rhythm</h3><p>Repeat orders follow what sells, so best sellers never run out.</p></div>
+    </div>
+  </div>
+</section>
+<section class="band" id="why">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="kick">Why YSM</span><h2>Built for shops that can't <br>afford an empty counter.</h2></div>
+      <p class="lead">Vape is where repeat customers come from. We keep your counter stocked with the devices, pods and coils people come back for every week, easy to reorder and compliant from day one.</p>
+    </div>
+    <div class="bento">
+      <article class="cardx big rv">
+        <h3>One order covers the whole counter.</h3>
+        <p>Disposables, pods, kits, coils, batteries and e-liquids arrive together, with phone accessories if you want them, on one invoice.</p>
+        <div class="wall" aria-hidden="true">
+          <svg viewBox="0 0 400 316" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g00d1ae2346a8" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00d1ae"/><stop offset="1" stop-color="#2346a8"/></linearGradient><linearGradient id="gff7a59b4337a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a59"/><stop offset="1" stop-color="#b4337a"/></linearGradient><linearGradient id="gdff3ff6fb6ff" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dff3ff"/><stop offset="1" stop-color="#6fb6ff"/></linearGradient><linearGradient id="gffd23f3fcf6a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#3fcf6a"/></linearGradient></defs><rect width="400" height="316" rx="18" fill="#0d2259"/><rect x="30" y="54" width="22" height="58" rx="7" fill="url(#g00d1ae2346a8)"/><rect x="35" y="42" width="12" height="14" rx="4" fill="#0b1230"/><rect x="64" y="54" width="22" height="58" rx="7" fill="url(#gff7a59b4337a)"/><rect x="69" y="42" width="12" height="14" rx="4" fill="#0b1230"/><rect x="98" y="54" width="22" height="58" rx="7" fill="url(#gdff3ff6fb6ff)"/><rect x="103" y="42" width="12" height="14" rx="4" fill="#0b1230"/><rect x="132" y="54" width="22" height="58" rx="7" fill="url(#gffd23f3fcf6a)"/><rect x="137" y="42" width="12" height="14" rx="4" fill="#0b1230"/><rect x="166" y="54" width="22" height="58" rx="7" fill="url(#g00d1ae2346a8)"/><rect x="171" y="42" width="12" height="14" rx="4" fill="#0b1230"/><rect x="200" y="54" width="22" height="58" rx="7" fill="url(#gff7a59b4337a)"/><rect x="205" y="42" width="12" height="14" rx="4" fill="#0b1230"/><rect x="234" y="54" width="22" height="58" rx="7" fill="url(#gdff3ff6fb6ff)"/><rect x="239" y="42" width="12" height="14" rx="4" fill="#0b1230"/><rect x="268" y="54" width="22" height="58" rx="7" fill="url(#gffd23f3fcf6a)"/><rect x="273" y="42" width="12" height="14" rx="4" fill="#0b1230"/><rect x="302" y="54" width="22" height="58" rx="7" fill="url(#g00d1ae2346a8)"/><rect x="307" y="42" width="12" height="14" rx="4" fill="#0b1230"/><rect x="336" y="54" width="22" height="58" rx="7" fill="url(#gff7a59b4337a)"/><rect x="341" y="42" width="12" height="14" rx="4" fill="#0b1230"/><rect x="28" y="162" width="26" height="50" rx="9" fill="#3a3f4a"/><rect x="31" y="144" width="20" height="20" rx="6" fill="#bfe3ff" opacity=".55"/><rect x="36" y="136" width="10" height="9" rx="3" fill="#0b1230"/><rect x="39" y="178" width="4" height="10" rx="2" fill="#00D1AE"/><rect x="72" y="162" width="26" height="50" rx="9" fill="#1f3375"/><rect x="75" y="144" width="20" height="20" rx="6" fill="#bfe3ff" opacity=".55"/><rect x="80" y="136" width="10" height="9" rx="3" fill="#0b1230"/><rect x="83" y="178" width="4" height="10" rx="2" fill="#00D1AE"/><rect x="116" y="162" width="26" height="50" rx="9" fill="#00c9a7"/><rect x="119" y="144" width="20" height="20" rx="6" fill="#bfe3ff" opacity=".55"/><rect x="124" y="136" width="10" height="9" rx="3" fill="#0b1230"/><rect x="127" y="178" width="4" height="10" rx="2" fill="#00D1AE"/><rect x="160" y="162" width="26" height="50" rx="9" fill="#d98ca0"/><rect x="163" y="144" width="20" height="20" rx="6" fill="#bfe3ff" opacity=".55"/><rect x="168" y="136" width="10" height="9" rx="3" fill="#0b1230"/><rect x="171" y="178" width="4" height="10" rx="2" fill="#00D1AE"/><rect x="204" y="162" width="26" height="50" rx="9" fill="#c9ccd3"/><rect x="207" y="144" width="20" height="20" rx="6" fill="#bfe3ff" opacity=".55"/><rect x="212" y="136" width="10" height="9" rx="3" fill="#0b1230"/><rect x="215" y="178" width="4" height="10" rx="2" fill="#00D1AE"/><rect x="250" y="164" width="34" height="48" rx="8" fill="#1f3375"/><rect x="257" y="172" width="20" height="12" rx="2" fill="#03050a"/><text x="267" y="181" font-size="7" font-family="Inter,sans-serif" font-weight="700" fill="#00D1AE" text-anchor="middle">40W</text><rect x="259" y="132" width="16" height="32" rx="4" fill="#cfe6ff" opacity=".5"/><rect x="262" y="124" width="10" height="9" rx="3" fill="#0b1230"/><rect x="288" y="164" width="34" height="48" rx="8" fill="#3a3d44"/><rect x="295" y="172" width="20" height="12" rx="2" fill="#03050a"/><text x="305" y="181" font-size="7" font-family="Inter,sans-serif" font-weight="700" fill="#00D1AE" text-anchor="middle">40W</text><rect x="297" y="132" width="16" height="32" rx="4" fill="#cfe6ff" opacity=".5"/><rect x="300" y="124" width="10" height="9" rx="3" fill="#0b1230"/><rect x="326" y="164" width="34" height="48" rx="8" fill="#b3262f"/><rect x="333" y="172" width="20" height="12" rx="2" fill="#03050a"/><text x="343" y="181" font-size="7" font-family="Inter,sans-serif" font-weight="700" fill="#00D1AE" text-anchor="middle">40W</text><rect x="335" y="132" width="16" height="32" rx="4" fill="#cfe6ff" opacity=".5"/><rect x="338" y="124" width="10" height="9" rx="3" fill="#0b1230"/><rect x="30" y="256" width="20" height="44" rx="5" fill="#00c9a7"/><rect x="30" y="266" width="20" height="18" fill="#fff" opacity=".9"/><rect x="34" y="240" width="12" height="16" rx="3" fill="#0b1230"/><rect x="60" y="256" width="20" height="44" rx="5" fill="#8e2c6b"/><rect x="60" y="266" width="20" height="18" fill="#fff" opacity=".9"/><rect x="64" y="240" width="12" height="16" rx="3" fill="#0b1230"/><rect x="90" y="256" width="20" height="44" rx="5" fill="#f2a33a"/><rect x="90" y="266" width="20" height="18" fill="#fff" opacity=".9"/><rect x="94" y="240" width="12" height="16" rx="3" fill="#0b1230"/><rect x="120" y="256" width="20" height="44" rx="5" fill="#4aa3ff"/><rect x="120" y="266" width="20" height="18" fill="#fff" opacity=".9"/><rect x="124" y="240" width="12" height="16" rx="3" fill="#0b1230"/><rect x="150" y="256" width="20" height="44" rx="5" fill="#8a5a2b"/><rect x="150" y="266" width="20" height="18" fill="#fff" opacity=".9"/><rect x="154" y="240" width="12" height="16" rx="3" fill="#0b1230"/><rect x="180" y="256" width="20" height="44" rx="5" fill="#00c9a7"/><rect x="180" y="266" width="20" height="18" fill="#fff" opacity=".9"/><rect x="184" y="240" width="12" height="16" rx="3" fill="#0b1230"/><rect x="210" y="256" width="20" height="44" rx="5" fill="#8e2c6b"/><rect x="210" y="266" width="20" height="18" fill="#fff" opacity=".9"/><rect x="214" y="240" width="12" height="16" rx="3" fill="#0b1230"/><rect x="240" y="256" width="20" height="44" rx="5" fill="#f2a33a"/><rect x="240" y="266" width="20" height="18" fill="#fff" opacity=".9"/><rect x="244" y="240" width="12" height="16" rx="3" fill="#0b1230"/><rect x="270" y="256" width="20" height="44" rx="5" fill="#4aa3ff"/><rect x="270" y="266" width="20" height="18" fill="#fff" opacity=".9"/><rect x="274" y="240" width="12" height="16" rx="3" fill="#0b1230"/><rect x="300" y="256" width="20" height="44" rx="5" fill="#8a5a2b"/><rect x="300" y="266" width="20" height="18" fill="#fff" opacity=".9"/><rect x="304" y="240" width="12" height="16" rx="3" fill="#0b1230"/><rect x="330" y="256" width="20" height="44" rx="5" fill="#00c9a7"/><rect x="330" y="266" width="20" height="18" fill="#fff" opacity=".9"/><rect x="334" y="240" width="12" height="16" rx="3" fill="#0b1230"/><rect x="360" y="256" width="20" height="44" rx="5" fill="#8e2c6b"/><rect x="360" y="266" width="20" height="18" fill="#fff" opacity=".9"/><rect x="364" y="240" width="12" height="16" rx="3" fill="#0b1230"/><rect x="14" y="112" width="372" height="8" rx="3" fill="#1c3474"/><rect x="14" y="120" width="372" height="3" fill="#00D1AE" opacity=".35"/><rect x="14" y="212" width="372" height="8" rx="3" fill="#1c3474"/><rect x="14" y="220" width="372" height="3" fill="#00D1AE" opacity=".35"/><rect x="14" y="300" width="372" height="8" rx="3" fill="#1c3474"/><rect x="14" y="308" width="372" height="3" fill="#00D1AE" opacity=".35"/></svg>
+        </div>
+      </article>
+      <article class="cardx rv"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/></svg><h3>Shelf-ready</h3><p>Products arrive in retail packs with the right labels, ready for the counter or the display.</p></article>
+      <article class="cardx rv"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 4v5h-5"/></svg><h3>Reorders that follow your sales</h3><p>Repeat orders planned around what sells in your store.</p></article>
+      <article class="cardx wide rv"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg><div><h3>A direct line to the people in charge</h3><p>You speak with the team that runs the company, by phone, email or messaging. No call centres, no ticket numbers.</p></div></article>
+    </div>
+  </div>
+</section>
+<section class="band growth" id="growth">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="kick">Growth</span><h2>Our next step: <br>300 points of sale.</h2></div>
+      <p class="lead">We started in 2022. Now we're building a network of 300 partner stores, on the way to about 1,000 by 2027. Early partners grow with us.</p>
+    </div>
+    <div class="nums" id="nums">
+      <div class="on rv"><b data-n="2022" data-plain="1">2022</b><span>Founded in Sofia</span><p>Yosemite Distribution EOOD starts trading.</p></div>
+      <div class="on rv"><b data-n="300">300</b><span>Next milestone</span><p>Our first 300 points of sale.</p></div>
+      <div class="rv"><b data-n="1000">1,000</b><span>Target for 2027</span><p>About 1,000 points of sale.</p></div>
+    </div>
+    <div class="track rv" role="img" aria-label="Progress bar: 300 of the 1,000 store target is the next milestone"><i class="goal"></i><i class="now"></i></div>
+    <div class="scale"><span>0</span><span>300</span><span>1,000 stores</span></div>
+    <p class="small">300 and 1,000 are targets, not current figures.</p>
+  </div>
+</section>
+<section class="band" id="trust">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="kick">Business essentials</span><h2>Everything a buyer needs to say yes.</h2></div>
+      <p class="lead">The paperwork, terms and documents retailers and suppliers ask for, in one place.</p>
+    </div>
+    <div class="tgrid">
+      <article class="tcard rv"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg><h3>Registered EU company</h3><p>Yosemite Distribution EOOD, Sofia. Company number 206683284.</p></article>
+      <article class="tcard rv"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h5"/></svg><h3>VAT invoicing</h3><p>VAT number BG206683284 on every invoice.</p></article>
+      <article class="tcard rv"><span class="tbc">On request</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14l-1.5 8 5-3 5 3-1.5-8"/></svg><h3>Product certifications</h3><p>CE and RoHS documentation per product line.</p></article>
+      <article class="tcard rv"><span class="tbc">On request</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><h3>Delivery and minimum order</h3><p>Delivery times, shipping areas and minimum order value.</p></article>
+      <article class="tcard rv"><span class="tbc">On request</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><h3>Warranty and returns</h3><p>Warranty period and how faulty items are replaced.</p></article>
+      <article class="tcard dl rv"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg><h3>PDF price list</h3><p>Trade prices and the full catalogue, sent on request.</p><a class="btn mint" href="#contact">Request the PDF<svg><use href="#arr"/></svg></a></article>
+    </div>
+    <p class="snote" style="color:var(--muted)">Full documents are shared with every trade quote.</p>
+  </div>
+</section>
 
+
+<section class="hero band ahero" id="accessories" aria-label="Phone accessories">
+  <span class="orb a"></span><span class="orb b"></span>
+  <div class="wrap">
+    <div>
+      <span class="pill"><i></i>Second catalogue · Phone accessories since 2022</span>
+      <h2 class="h1">Phone accessories your customers come back for.</h2>
+      <p class="lead in-h" style="animation-delay:.16s">YSM Distribution supplies mobile retailers with tempered glass, cases, cables, chargers and packaging. One partner, five product lines, delivered shelf-ready.</p>
+      <div class="cta in-h" style="animation-delay:.24s">
+        <a class="btn mint" href="#contact">Request the price list<svg><use href="#arr"/></svg></a>
+        <a class="btn ghost" href="#range">Explore the range</a>
+      </div>
+    </div>
+    <div class="stage" id="heroStage">
+      <canvas id="heroCanvas" role="img" aria-label="3D turntable showing the five YSM product lines"></canvas>
+      <div class="fallback"><svg viewBox="0 0 100 90" style="color:#fff"><use href="#ysm"/></svg></div>
+      <span class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg>Drag to spin, tap a product</span>
+    </div>
+  </div>
+  <div class="wrap facts">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><p><b>2022</b><span>Trading since</span></p></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><p><b>Sofia</b><span>Bulgaria, EU</span></p></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><p><b>5 lines</b><span>Glass to packaging</span></p></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><p><b>EU VAT</b><span>Registered company</span></p></div>
+  </div>
+</section>
 <section class="band" id="range">
   <div class="wrap">
     <div class="head rv">
@@ -693,93 +824,13 @@ footer{background:var(--deep);color:#9fb0dc;font-size:14.5px}
   </div>
 </section>
 
-<section class="band tint" id="how">
-  <div class="wrap">
-    <div class="head rv">
-      <div><span class="kick">How it works</span><h2>From first call to full wall <br>in four steps.</h2></div>
-      <p class="lead">A simple routine built around the way phone shops actually buy.</p>
-    </div>
-    <div class="flow" id="flow">
-      <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></i><h3>Request the price list</h3><p>Tell us about your store and we send the catalogue and trade prices.</p></div>
-      <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></i><h3>Pick your assortment</h3><p>Choose the models, types and colours that fit your customers.</p></div>
-      <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></i><h3>Receive shelf-ready stock</h3><p>Products arrive boxed and ready to hang, on a single invoice.</p></div>
-      <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 4v5h-5"/></svg></i><h3>Restock on rhythm</h3><p>Repeat orders follow what sells, so best sellers never run out.</p></div>
-    </div>
-  </div>
-</section>
 
-<section class="band" id="why">
-  <div class="wrap">
-    <div class="head rv">
-      <div><span class="kick">Why YSM</span><h2>Built for shops that can't <br>afford empty pegs.</h2></div>
-      <p class="lead">Accessories are one of the best-margin corners of a phone shop. We keep that corner full, easy to reorder and good to look at.</p>
-    </div>
-    <div class="bento">
-      <article class="cardx big rv">
-        <h3>One order covers the whole wall.</h3>
-        <p>Glass, cases, cables, chargers and packaging arrive together, from one supplier, on one invoice.</p>
-        <div class="wall" aria-hidden="true">
-          <svg viewBox="0 0 420 260">
-            <rect x="0" y="0" width="420" height="260" rx="18" fill="#0d2259"/>
-            <g fill="#1b3274">
-              <circle cx="60" cy="30" r="4"/><circle cx="160" cy="30" r="4"/><circle cx="260" cy="30" r="4"/><circle cx="360" cy="30" r="4"/>
-              <circle cx="60" cy="145" r="4"/><circle cx="160" cy="145" r="4"/><circle cx="260" cy="145" r="4"/><circle cx="360" cy="145" r="4"/>
-            </g>
-            <g stroke="#3a5299" stroke-width="3" stroke-linecap="round"><path d="M60 30v14M160 30v14M260 30v14M360 30v14M60 145v14M160 145v14M260 145v14M360 145v14"/></g>
-            <g>
-              <rect x="30" y="44" width="60" height="88" rx="7" fill="#f4f6fa"/><rect x="42" y="58" width="36" height="56" rx="6" fill="#0A1B45"/><rect x="45" y="61" width="30" height="50" rx="4" fill="#2346a8"/><rect x="30" y="120" width="60" height="12" fill="#00D1AE"/>
-              <rect x="130" y="44" width="60" height="88" rx="7" fill="#00D1AE"/><rect x="144" y="56" width="32" height="62" rx="8" fill="#0A1B45"/><rect x="148" y="60" width="12" height="12" rx="3" fill="#2a3346"/>
-              <rect x="230" y="44" width="60" height="88" rx="7" fill="#0A1B45" stroke="#00D1AE" stroke-width="2"/><path d="M244 70c14-12 18 12 32 0M244 86c14-12 18 12 32 0M244 102c14-12 18 12 32 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
-              <rect x="330" y="44" width="60" height="88" rx="7" fill="#f4f6fa"/><rect x="344" y="62" width="32" height="32" rx="7" fill="#fff" stroke="#c9d1e3" stroke-width="2"/><rect x="354" y="80" width="12" height="4" rx="2" fill="#0A1B45"/><rect x="330" y="120" width="60" height="12" fill="#0A1B45"/>
-              <rect x="30" y="159" width="60" height="88" rx="7" fill="#ff7a66"/><rect x="44" y="171" width="32" height="62" rx="8" fill="#0A1B45" opacity=".85"/>
-              <rect x="130" y="159" width="60" height="88" rx="7" fill="#f4f6fa"/><path d="M144 185c14-12 18 12 32 0M144 201c14-12 18 12 32 0" stroke="#00D1AE" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="130" y="235" width="60" height="12" fill="#00D1AE"/>
-              <rect x="230" y="159" width="60" height="88" rx="7" fill="#b9a8e6"/><rect x="244" y="171" width="32" height="62" rx="8" fill="#0A1B45" opacity=".85"/>
-              <rect x="330" y="159" width="60" height="88" rx="7" fill="#0A1B45" stroke="#00D1AE" stroke-width="2"/><rect x="344" y="178" width="32" height="44" rx="6" fill="#2346a8"/><rect x="347" y="181" width="26" height="38" rx="4" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
-            </g>
-          </svg>
-        </div>
-      </article>
-      <article class="cardx rv"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/></svg><h3>Shelf-ready</h3><p>Products come boxed and ready to hang or display, so they sell from day one.</p></article>
-      <article class="cardx rv"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 4v5h-5"/></svg><h3>Reorders that follow your sales</h3><p>Repeat orders planned around what sells in your store.</p></article>
-      <article class="cardx wide rv"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg><div><h3>A direct line to the people in charge</h3><p>You speak with the team that runs the company, by phone, email or messaging. No call centres, no ticket numbers.</p></div></article>
-    </div>
-  </div>
-</section>
 
-<section class="band growth" id="growth">
-  <div class="wrap">
-    <div class="head rv">
-      <div><span class="kick">Growth</span><h2>Our next step: <br>300 points of sale.</h2></div>
-      <p class="lead">We started in 2022. Now we're building a network of 300 partner stores, on the way to about 1,000 by 2027. Early partners grow with us.</p>
-    </div>
-    <div class="nums" id="nums">
-      <div class="on rv"><b data-n="2022" data-plain="1">2022</b><span>Founded in Sofia</span><p>Yosemite Distribution EOOD starts trading.</p></div>
-      <div class="on rv"><b data-n="300">300</b><span>Next milestone</span><p>Our first 300 points of sale.</p></div>
-      <div class="rv"><b data-n="1000">1,000</b><span>Target for 2027</span><p>About 1,000 points of sale.</p></div>
-    </div>
-    <div class="track rv" role="img" aria-label="Progress bar: 300 of the 1,000 store target is the next milestone"><i class="goal"></i><i class="now"></i></div>
-    <div class="scale"><span>0</span><span>300</span><span>1,000 stores</span></div>
-    <p class="small">300 and 1,000 are targets, not current figures.</p>
-  </div>
-</section>
 
-<section class="band" id="trust">
-  <div class="wrap">
-    <div class="head rv">
-      <div><span class="kick">Business essentials</span><h2>Everything a buyer needs to say yes.</h2></div>
-      <p class="lead">The paperwork, terms and documents retailers and suppliers ask for, in one place.</p>
-    </div>
-    <div class="tgrid">
-      <article class="tcard rv"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg><h3>Registered EU company</h3><p>Yosemite Distribution EOOD, Sofia. Company number 206683284.</p></article>
-      <article class="tcard rv"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h5"/></svg><h3>VAT invoicing</h3><p>VAT number BG206683284 on every invoice.</p></article>
-      <article class="tcard rv"><span class="tbc">On request</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14l-1.5 8 5-3 5 3-1.5-8"/></svg><h3>Product certifications</h3><p>CE and RoHS documentation per product line.</p></article>
-      <article class="tcard rv"><span class="tbc">On request</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><h3>Delivery and minimum order</h3><p>Delivery times, shipping areas and minimum order value.</p></article>
-      <article class="tcard rv"><span class="tbc">On request</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><h3>Warranty and returns</h3><p>Warranty period and how faulty items are replaced.</p></article>
-      <article class="tcard dl rv"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg><h3>PDF price list</h3><p>Trade prices and the full catalogue, sent on request.</p><a class="btn mint" href="#contact">Request the PDF<svg><use href="#arr"/></svg></a></article>
-    </div>
-    <p class="snote" style="color:var(--muted)">Full documents are shared with every trade quote.</p>
-  </div>
-</section>
+
+
+
+
 
 <section class="band" id="suppliers">
   <div class="wrap sup">
@@ -787,7 +838,7 @@ footer{background:var(--deep);color:#9fb0dc;font-size:14.5px}
       <span class="kick">For manufacturers</span>
       <h2>Let's put your products on our partners' shelves.</h2>
       <p class="lead">We are looking for reliable manufacturers of vape hardware, e-liquids, glass, cases, cables, chargers and packaging to grow with our retail network.</p>
-      <div class="cats"><span><svg aria-hidden="true"><use href="#i-glass"/></svg>Glass</span><span><svg aria-hidden="true"><use href="#i-case"/></svg>Cases</span><span><svg aria-hidden="true"><use href="#i-cable"/></svg>Cables</span><span><svg aria-hidden="true"><use href="#i-charger"/></svg>Chargers</span><span><svg aria-hidden="true"><use href="#i-box"/></svg>Packaging</span></div>
+      <div class="cats"><span><svg aria-hidden="true"><use href="#i-vape"/></svg>Vape devices</span><span><svg aria-hidden="true"><use href="#i-coil"/></svg>Coils</span><span><svg aria-hidden="true"><use href="#i-liq"/></svg>E-liquids</span><span><svg aria-hidden="true"><use href="#i-glass"/></svg>Glass</span><span><svg aria-hidden="true"><use href="#i-case"/></svg>Cases</span><span><svg aria-hidden="true"><use href="#i-cable"/></svg>Cables</span><span><svg aria-hidden="true"><use href="#i-charger"/></svg>Chargers</span><span><svg aria-hidden="true"><use href="#i-box"/></svg>Packaging</span></div>
       <a class="btn dark" href="#contact" id="supBtn">Talk to us about supply<svg><use href="#arr"/></svg></a>
     </div>
     <div class="feat">
@@ -1047,6 +1098,14 @@ $$('#vape-range .seg button').forEach(b=>b.addEventListener('click',()=>vselect(
 $('#vape-range .seg').addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key))return;const bs=$$('#vape-range .seg button'),i=bs.findIndex(b=>b.getAttribute('aria-selected')==='true');const n=bs[(i+(e.key==='ArrowRight'?1:bs.length-1))%bs.length];n.focus();vselect(n.dataset.v)});
 vdraw();vInd();
 $$('[data-vsel]').forEach(a=>a.addEventListener('click',()=>vselect(a.dataset.vsel)));
+
+
+$$('.fam').forEach(b=>b.addEventListener('click',()=>{vcfg.liq.ci=+b.dataset.ci;vselect('liq');$('#vape-range').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}));
+const VICON={dispo:'i-vape',pod:'i-pod',kit:'i-mod',ato:'i-coil',batt:'i-batt',liq:'i-liq'},VNAME={dispo:'Disposables',pod:'Pod systems',kit:'Kits and mods',ato:'Coils and tanks',batt:'Batteries',liq:'E-liquids'};
+$('#sheet').innerHTML=Object.keys(VCAT).map(k=>`<div class="sh-r"><b><svg><use href="#${VICON[k]}"/></svg>${VNAME[k]}</b><span>${VCAT[k].types.map(t=>t.n).join(' · ')}</span><div class="dots">${VCAT[k].cols.map(c=>`<i title="${c[0]}" style="background:${swBg(c)}"></i>`).join('')}</div></div>`).join('');
+
+const BRANDS=[];
+$('#bgrid').innerHTML=BRANDS.map(b=>`<div class="bcard"><b>${b.name}</b><ul>${b.models.map(m=>`<li>${m.n}<div class="dots">${(m.cols||[]).map(c=>`<i style="background:${c}"></i>`).join('')}</div></li>`).join('')}</ul></div>`).join('');
 window.__ysmv={select:vselect,hook:a=>{vapi=a;a.show(vcur,vcfg[vcur],VCAT[vcur].cols[vcfg[vcur].ci])}};
 
 {const ag=$('#age');let okA=false;try{okA=localStorage.getItem('ysm-age')==='1'}catch(_){}
