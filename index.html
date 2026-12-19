@@ -411,6 +411,24 @@ footer{background:var(--deep);color:#9fb0dc;font-size:14.5px}
 .age .no{background:transparent;border:1px solid rgba(255,255,255,.2);color:#fff}
 .age small{display:block;margin-top:16px;color:#8597c8;font-size:12px}
 @media(max-width:600px){.tpd .warnbox{flex-direction:column;text-align:center}}
+
+/* ===== v7 polish ===== */
+.nicwarn{background:rgba(255,255,255,.06);color:#fff;border-top:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;gap:12px;font-weight:600;letter-spacing:.01em}
+.nicwarn::before{content:"18+";flex:none;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px solid var(--mint);color:var(--mint);font:800 11px Inter,sans-serif}
+.fgrid{grid-template-columns:minmax(0,1.3fr) repeat(4,minmax(0,1fr))}
+@media(max-width:860px){.fgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:700px){
+ .seg{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));width:100%!important;border-radius:20px;gap:4px;overflow:visible}
+ .seg .ind{display:none}
+ .seg button{flex-direction:column;justify-content:center;gap:5px;min-height:64px;padding:8px 4px;border-radius:14px;font-size:12.5px;line-height:1.15;text-align:center;transition:background .25s,color .25s}
+ .seg button[aria-selected=true]{background:var(--mint);color:var(--navy)}
+ .vhero .chips{display:none}
+ .vhero .cta .btn{flex:1 1 auto;justify-content:center}
+ .nicwarn{font-size:12.5px;text-align:left;padding:12px 5vw}
+ .tpd .tgrid{gap:12px}
+}
+@media(min-width:701px) and (max-width:1100px){.seg{display:grid!important;width:100%!important;border-radius:20px;overflow:visible}#vape-range .seg{grid-template-columns:repeat(6,minmax(0,1fr))}#range .seg{grid-template-columns:repeat(5,minmax(0,1fr))}.seg .ind{display:none}.seg button{flex-direction:column;justify-content:center;gap:5px;min-height:64px;padding:8px 4px;border-radius:14px;font-size:13px;line-height:1.15;text-align:center;transition:background .25s,color .25s}.seg button[aria-selected=true]{background:var(--mint);color:var(--navy)}}
+@media(min-width:1101px){.vhero .chips{display:grid;grid-template-columns:repeat(3,max-content);gap:8px}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -795,9 +813,10 @@ footer{background:var(--deep);color:#9fb0dc;font-size:14.5px}
 <footer class="band" style="padding-block:56px 32px">
   <div class="wrap">
     <div class="fgrid">
-      <div><a class="brand" href="#top"><svg class="mark" style="color:#fff"><use href="#ysm"/></svg><span class="word"><b>YSM</b><small>DISTRIBUTION</small></span></a><p>Wholesale phone accessories for mobile retailers, from Sofia since 2022.</p></div>
-      <div><h4>Range</h4><ul><li><a href="#cat-glass" class="fl"><svg aria-hidden="true"><use href="#i-glass"/></svg>Tempered glass</a></li><li><a href="#cat-case" class="fl"><svg aria-hidden="true"><use href="#i-case"/></svg>Cases</a></li><li><a href="#cat-cable" class="fl"><svg aria-hidden="true"><use href="#i-cable"/></svg>Cables</a></li><li><a href="#cat-charger" class="fl"><svg aria-hidden="true"><use href="#i-charger"/></svg>Chargers</a></li><li><a href="#cat-box" class="fl"><svg aria-hidden="true"><use href="#i-box"/></svg>Packaging</a></li></ul></div>
-      <div><h4>Company</h4><ul><li><a href="#how">How it works</a></li><li><a href="#why">Why YSM</a></li><li><a href="#growth">Growth</a></li><li><a href="#suppliers">Suppliers</a></li></ul></div>
+      <div><a class="brand" href="#top"><svg class="mark" style="color:#fff"><use href="#ysm"/></svg><span class="word"><b>YSM</b><small>DISTRIBUTION</small></span></a><p>Wholesale vape hardware, e-cigarettes and phone accessories for retailers, from Sofia since 2022. Trade customers 18+ only.</p></div>
+      <div><h4>Vape</h4><ul><li><a href="#vape-range" class="fl" data-vsel="dispo"><svg aria-hidden="true"><use href="#i-vape"/></svg>Disposables</a></li><li><a href="#vape-range" class="fl" data-vsel="pod"><svg aria-hidden="true"><use href="#i-pod"/></svg>Pod systems</a></li><li><a href="#vape-range" class="fl" data-vsel="kit"><svg aria-hidden="true"><use href="#i-mod"/></svg>Kits and mods</a></li><li><a href="#vape-range" class="fl" data-vsel="ato"><svg aria-hidden="true"><use href="#i-coil"/></svg>Coils and tanks</a></li><li><a href="#vape-range" class="fl" data-vsel="batt"><svg aria-hidden="true"><use href="#i-batt"/></svg>Batteries</a></li><li><a href="#vape-range" class="fl" data-vsel="liq"><svg aria-hidden="true"><use href="#i-liq"/></svg>E-liquids</a></li></ul></div>
+      <div><h4>Accessories</h4><ul><li><a href="#cat-glass" class="fl"><svg aria-hidden="true"><use href="#i-glass"/></svg>Tempered glass</a></li><li><a href="#cat-case" class="fl"><svg aria-hidden="true"><use href="#i-case"/></svg>Cases</a></li><li><a href="#cat-cable" class="fl"><svg aria-hidden="true"><use href="#i-cable"/></svg>Cables</a></li><li><a href="#cat-charger" class="fl"><svg aria-hidden="true"><use href="#i-charger"/></svg>Chargers</a></li><li><a href="#cat-box" class="fl"><svg aria-hidden="true"><use href="#i-box"/></svg>Packaging</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#tpd">Compliance</a></li><li><a href="#how">How it works</a></li><li><a href="#why">Why YSM</a></li><li><a href="#growth">Growth</a></li><li><a href="#suppliers">Suppliers</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="mailto:yosemitedistributioneood@gmail.com">Email us</a></li><li><a href="tel:+359884160922">+359 884 160 922</a></li><li>Sofia 1303, Bulgaria</li></ul></div>
     </div>
     <div class="fbot"><span>YSM Distribution is a trading name of Yosemite Distribution EOOD</span><span>VAT BG206683284 · Company no. 206683284</span></div>
@@ -977,6 +996,7 @@ const vselect=k=>{vcur=k;$$('#vape-range .seg button').forEach(b=>b.setAttribute
 $$('#vape-range .seg button').forEach(b=>b.addEventListener('click',()=>vselect(b.dataset.v)));
 $('#vape-range .seg').addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key))return;const bs=$$('#vape-range .seg button'),i=bs.findIndex(b=>b.getAttribute('aria-selected')==='true');const n=bs[(i+(e.key==='ArrowRight'?1:bs.length-1))%bs.length];n.focus();vselect(n.dataset.v)});
 vdraw();vInd();
+$$('[data-vsel]').forEach(a=>a.addEventListener('click',()=>vselect(a.dataset.vsel)));
 window.__ysmv={select:vselect,hook:a=>{vapi=a;a.show(vcur,vcfg[vcur],VCAT[vcur].cols[vcfg[vcur].ci])}};
 /* age gate */
 {const ag=$('#age');let okA=false;try{okA=localStorage.getItem('ysm-age')==='1'}catch(_){}
@@ -1540,7 +1560,7 @@ const items=ord.map((k,i)=>{const m=vb[k](...vcfgH[k]);const ho=new T.Group();ho
 const vgo=k=>{window.__ysmv&&window.__ysmv.select(k);document.getElementById('vape-range').scrollIntoView({behavior:reduce?'auto':'smooth'})};
 /* vapour particles */
 const puffT=tex('puff',128,128,(x,w,h)=>{const g2=x.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);g2.addColorStop(0,'rgba(255,255,255,.55)');g2.addColorStop(.4,'rgba(220,240,255,.2)');g2.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g2;x.fillRect(0,0,w,h)});
-const N=reduce?0:70,pg=new T.BufferGeometry(),pos=new Float32Array(N*3),life=[];
+const N=reduce?0:(innerWidth<700?36:70),pg=new T.BufferGeometry(),pos=new Float32Array(N*3),life=[];
 for(let i=0;i<N;i++){life.push({t:Math.random(),x:(Math.random()-.5)*1.4,z:(Math.random()-.5)*1.4,s:.6+Math.random()*.8,w:Math.random()*6})}
 pg.setAttribute('position',new T.BufferAttribute(pos,3));
 const pts=new T.Points(pg,new T.PointsMaterial({map:puffT,size:.9,transparent:true,depthWrite:false,opacity:.35,blending:T.AdditiveBlending,color:0xbfe9ff,sizeAttenuation:true}));VH.scene.add(pts);
